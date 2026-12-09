@@ -265,13 +265,7 @@
     }
     paint();
     var small = window.innerWidth < 900;
-    if (small) {
-      // celular: la portada queda fija y las webs cambian con el scroll; no se puede seguir bajando hasta llegar a la última (Haras)
-      var tlm = gsap.timeline({ scrollTrigger: { trigger: '#hero', start: 'top top', end: function () { return '+=' + Math.round(window.innerHeight * 0.72 * N); }, pin: true, scrub: .5, anticipatePin: 1, invalidateOnRefresh: true } });
-      tlm.to(proxy, { p: N - 1, ease: 'none', duration: .86, onUpdate: paint }, 0);
-      tlm.to({}, { duration: .14 }, .86);
-      return;
-    }
+    if (small) return; // celular: portada quieta, sin cambio de webs al scrollear
     var tl = gsap.timeline({ scrollTrigger: { trigger: '#hero', start: 'top top', end: '+=190%', pin: true, scrub: .7, anticipatePin: 1, invalidateOnRefresh: true } });
     tl.to(proxy, { p: N - 1, ease: 'none', duration: .86, onUpdate: paint }, 0); // el último sitio queda quieto un momento
     tl.to('#iph', { scale: 1.22, rotation: 0, y: 20, ease: 'none', duration: 1 }, 0);
