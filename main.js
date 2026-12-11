@@ -265,7 +265,22 @@
     }
     paint();
     var small = window.innerWidth < 900;
-    if (small) return; // celular: portada quieta, sin cambio de webs al scrollear
+    if (small) {
+      // celular: sin sección fijada y sin depender del scroll. Las webs cambian solas, una cada pocos segundos, mientras la portada está a la vista.
+      var vis = true, cur = 0;
+      ScrollTrigger.create({ trigger: '#hero', start: 'top bottom', end: 'bottom top', onToggle: function (s) { vis = s.isActive; } });
+      var step = function () {
+        if (vis && !document.hidden) {
+          var next = (cur + 1) % N;
+          if (next === 0) proxy.p = -0.9; // vuelve a empezar sin recorrer todas
+          gsap.to(proxy, { p: next, duration: .9, ease: 'power2.inOut', onUpdate: paint, overwrite: true });
+          cur = next;
+        }
+        gsap.delayedCall(3.4, step);
+      };
+      gsap.delayedCall(4.2, step);
+      return;
+    }
     var tl = gsap.timeline({ scrollTrigger: { trigger: '#hero', start: 'top top', end: '+=190%', pin: true, scrub: .7, anticipatePin: 1, invalidateOnRefresh: true } });
     tl.to(proxy, { p: N - 1, ease: 'none', duration: .86, onUpdate: paint }, 0); // el último sitio queda quieto un momento
     tl.to('#iph', { scale: 1.22, rotation: 0, y: 20, ease: 'none', duration: 1 }, 0);
